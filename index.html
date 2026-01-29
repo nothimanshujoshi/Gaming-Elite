@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>APEX ROOM | ELITE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --card: #f5f5f7;
+            --accent: #000000;
+            --text-dim: #86868b;
+            --font: 'Inter', -apple-system, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        
+        body, html { 
+            height: 100%; width: 100%; 
+            background: var(--bg); 
+            font-family: var(--font);
+            color: var(--accent);
+            overflow: hidden; /* Prevent body scroll, we use container scroll */
+        }
+
+        /* --- Full Screen Snap Container --- */
+        .app-container {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Pure Mobile Feel */
+            scroll-behavior: smooth;
+        }
+
+        section {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        /* --- Elements --- */
+        .nav-header {
+            display: flex; justify-content: space-between; align-items: center;
+            width: 100%; z-index: 10;
+        }
+        .logo { font-weight: 900; font-size: 1.2rem; letter-spacing: -1px; }
+        .status { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-dim); }
+
+        .content-wrap { margin-top: auto; margin-bottom: 40px; }
+        .tag { font-weight: 700; font-size: 0.8rem; color: #ff3b30; text-transform: uppercase; margin-bottom: 10px; display: block; }
+        
+        h1 { font-size: clamp(3rem, 12vw, 6rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.04em; }
+        p { font-size: 1.1rem; color: var(--text-dim); margin-top: 20px; max-width: 400px; line-height: 1.4; }
+
+        /* --- Interactive Bento Cards (Mobile Optimized) --- */
+        .bento-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .bento-item {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .bento-item h3 { font-size: 1.5rem; font-weight: 800; }
+        .bento-item span { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; font-weight: 700; }
+
+        /* --- Buttons --- */
+        .btn-main {
+            background: var(--accent);
+            color: #fff;
+            padding: 20px;
+            border-radius: 18px;
+            text-decoration: none;
+            font-weight: 700;
+            text-align: center;
+            display: block;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        /* --- Desktop Optimization --- */
+        @media (min-width: 1024px) {
+            section { padding: 60px 10%; align-items: flex-start; }
+            .content-wrap { margin-bottom: 0; }
+            .bento-row { grid-template-columns: repeat(3, 1fr); width: 60%; }
+            .app-container { scroll-snap-type: none; overflow-y: auto; } /* Normal scroll for desktop */
+            section { height: auto; min-height: 100vh; }
+        }
+
+        /* --- Animations --- */
+        .fade-in { animation: fadeInUp 0.8s ease forwards; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <section style="background: #fff;">
+            <div class="nav-header">
+                <div class="logo">APEX ROOM</div>
+                <div class="status">Indirapuram // 2026</div>
+            </div>
+            <div class="content-wrap fade-in">
+                <span class="tag">Now Live</span>
+                <h1>THE<br>NEW<br>STANDARD.</h1>
+                <p>Premium gaming sanctuary built for performance and minimalist aesthetics.</p>
+            </div>
+        </section>
+
+        <section style="background: #fbfbfd;">
+            <div class="nav-header"><div class="logo">SPECS</div></div>
+            <div class="content-wrap">
+                <span class="tag">Performance</span>
+                <h1>TITANIUM<br>SPEED.</h1>
+                <div class="bento-row">
+                    <div class="bento-item">
+                        <span>Latency</span>
+                        <h3>0.1ms</h3>
+                    </div>
+                    <div class="bento-item">
+                        <span>Refresh</span>
+                        <h3>120Hz</h3>
+                    </div>
+                    <div class="bento-item" style="grid-column: span 2;">
+                        <span>Network</span>
+                        <h3>1Gbps Fiber</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: #fff;">
+            <div class="nav-header"><div class="logo">ZONES</div></div>
+            <div class="content-wrap">
+                <span class="tag">Deployment</span>
+                <h1>SELECT<br>MODULE.</h1>
+                <div class="bento-row">
+                    <div class="bento-item" style="grid-column: span 2;">
+                        <span>Playstation</span>
+                        <h3>PS5 Pro Arena</h3>
+                    </div>
+                    <div class="bento-item">
+                        <span>Racing</span>
+                        <h3>Sim Rigs</h3>
+                    </div>
+                    <div class="bento-item">
+                        <span>Cinema</span>
+                        <h3>150" Suite</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section style="background: #000; color: #fff;">
+            <div class="nav-header"><div class="logo" style="color:#fff;">APEX ROOM</div></div>
+            <div class="content-wrap" style="width: 100%;">
+                <h1 style="color:#fff;">JOIN THE<br>ELITE.</h1>
+                <p style="color:#86868b; margin-bottom: 40px;">Experience gaming like never before in Indirapuram.</p>
+                <a href="mailto:apexroom2025@gmail.com" class="btn-main" style="background: #fff; color: #000;">Book Station</a>
+                <a href="https://www.instagram.com/theapex_room" style="display: block; text-align: center; margin-top: 25px; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.9rem;">@theapex_room</a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // Simple observer to trigger animations when swiping
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.content-wrap').forEach(el => {
+                        el.classList.add('fade-in');
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
